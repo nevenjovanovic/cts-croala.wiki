@@ -1,7 +1,53 @@
 # The cts-croala wiki
 ## Creating the collection
 
+The XML database is created from files in [data](https://github.com/nevenjovanovic/cts-croala/blob/master/data) directory of the Github repository, or release. The database is named `croala-cts-1`. It is created with the script [create-croalacts-db.bxs](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/bxs/create-croalacts-db.bxs). You should correct the absolute path of the `data` directory.
+
+An example of running the script from the command line on Linux (the BaseX executable is in `basex/bin/`):
+
+```bash
+
+./basex/bin/basex /home/croala/cts-croala/scripts/bxs/create-croalacts-db.bxs
+
+```
+
+The BaseX webserver part needs our XQuery modules (`croalacts.xqm`, `functx.xqm`) and scripts. This is how we copy them (from the repository root) to required places on our system:
+
+```bash
+
+rsync -avzP scripts/restxq/cts-open-urn.xq ~/basex/webapp/restxq/
+
+rsync -avzP scripts/xqm/*.xqm ~/basex/repo/
+
+
+```
+
 ## Navigating the collection
+
+CTS URNs present texts analytically, holding information about their structural levels:
+
++ textgroups (usually sharing the same author, or authors, or identity)
++ works (belonging to textgroups, instantiated in different editions)
++ editions (realizations of works, differing in textual readings, layout, language)
++ segments (all divisions of an edition we find necessary)
+
++ a list of textgroup URNs available in CroALa: [croala.ffzg.unizg.hr/basex/conglomerationes](http://croala.ffzg.unizg.hr/basex/conglomerationes) (the page is created by the [cts-list-textgroups.xq](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/restxq/cts-list-textgroups.xq) script) 
++ a list of all works belonging to a textgroup, for example: [croala.ffzg.unizg.hr/basex/ctsconglomeratio/urn:cts:croala:skrl01](http://croala.ffzg.unizg.hr/basex/ctsconglomeratio/urn:cts:croala:skrl01) (the page created by the [cts-list-works.xq](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/restxq/cts-list-works.xq) script)
++ a list of all works available in CroALa, in alphabetical order:  [croala.ffzg.unizg.hr/basex/ctsconglomeratio/index](http://croala.ffzg.unizg.hr/basex/ctsconglomeratio/index)
++ a list of all editions of a work available in CroALa -- currently only one per work; for example, [croala.ffzg.unizg.hr/basex/ctsopus/urn:cts:croala:anonymus_1066.croala842559](http://croala.ffzg.unizg.hr/basex/ctsopus/urn:cts:croala:anonymus_1066.croala842559) (page produced by the [cts-list-editions.xq](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/restxq/cts-list-editions.xq) script)
++ again, [croala.ffzg.unizg.hr/basex/ctsopus/index](http://croala.ffzg.unizg.hr/basex/ctsopus/index) lists all editions available
++ CTS URNs of all textual nodes in an edition (in original sequence), for example [croala.ffzg.unizg.hr/basex/ctseditio/urn:cts:croala:selimb01.croala1579857.croala-lat1](http://croala.ffzg.unizg.hr/basex/ctseditio/urn:cts:croala:selimb01.croala1579857.croala-lat1) (created by the [cts-list-nodes.xq](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/restxq/cts-list-nodes.xq) script)
++ display text, or whatever else belongs to a CTS URN node; for example [croala.ffzg.unizg.hr/basex/cts/urn:cts:croala:selimb01.croala1579857.croala-lat1:front1.div1.p1.cit1.bibl1.emph1](http://croala.ffzg.unizg.hr/basex/cts/urn:cts:croala:selimb01.croala1579857.croala-lat1:front1.div1.p1.cit1.bibl1.emph1) (created by the [cts-open-urn.xq](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/restxq/cts-open-urn.xq) script)
+
+### Technical details
+Displaying, or accessing, everything CroALa has at each level is made possible by XQuery functions.
+
+All functions are part of the [croalacts.xqm](xqm/croalacts.xqm) XQuery [library module](http://docs.basex.org/wiki/Repository#Accessing_Modules).
+
+Some of the functions were developed using unit testing. The tests are in [ctstest.xqm](xq/testing/ctstest.xqm).
+
+Results of XQueries are displayed as web pages using the [BaseX RESTXQ API](http://docs.basex.org/wiki/RESTXQ).
+
 
 ## Testing CTS URNs
 
