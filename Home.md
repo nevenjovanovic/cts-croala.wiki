@@ -1,7 +1,14 @@
 # The cts-croala wiki
+
+A version of the [Croatiae auctores Latini](http://croala.ffzg.unizg.hr/) text collection where the texts are made completely citable by using the [CTS URNs](https://github.com/PerseusDL/catalog_pending/wiki/CTS-URNs-and-Work-Identifiers:-Overview-and-Perseus-Catalog-Usage).
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.829897.svg)](https://doi.org/10.5281/zenodo.829897)
+
+The repository is registered with [Zenodo](https://zenodo.org/record/829897).
+
 ## Creating the collection
 
-The XML database is created from files in [data](https://github.com/nevenjovanovic/cts-croala/blob/master/data) directory of the Github repository, or release. The database is named `croala-cts-1`. It is created with the script [create-croalacts-db.bxs](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/bxs/create-croalacts-db.bxs). You should correct the absolute path of the `data` directory.
+The XML database is created from files in [data](https://github.com/nevenjovanovic/cts-croala/blob/master/data) directory of the Github repository, or of any [release](https://github.com/nevenjovanovic/cts-croala/releases). The database is named `croala-cts-1`. It is created with the script [create-croalacts-db.bxs](https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/bxs/create-croalacts-db.bxs). You should correct the absolute path of the `data` directory.
 
 An example of running the script from the command line on Linux (the BaseX executable is in `basex/bin/`):
 
