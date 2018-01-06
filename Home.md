@@ -60,3 +60,8 @@ Results of XQueries are displayed as web pages using the [BaseX RESTXQ API](http
 
 ## Testing CTS URNs
 
+# Sources
+
+Sources (working files) for the CTS-compatible versions can be found in the Github repository [Croatiae auctores Latini: textus](https://github.com/nevenjovanovic/croatiae-auctores-latini-textus).
+
+When corrections and updates on individual files are carried out, the sources are then made CTS-compatible by the (18cts_croala_add_n)[https://github.com/nevenjovanovic/cts-croala/blob/master/scripts/xsl/18cts_croala_add_n.xsl] XSL script.
