@@ -11,7 +11,7 @@ It may be said that using many elements is wrong, that we want to have as light-
 
 Maybe a plethora of `div` children are a monument to bad design, and should be discarded. Or maybe a middle ground could be established between TEI richness and CTS purity -- something like `4.2.6.ps1`, clearly distinguishable from `4.2.6.p1`.
 
-An engineering problem may hide here if we want to refer to ranges. Let's say that in the fourth essay in a collection there is a sequence of "epigraph, speech, paragraph", and we want to refer to all of it. If we say `4.1-4.3`, referring is easy. If we have to cover `4.ep1, 4.sp1, 4.p1`, this may be problematic. But perhaps it would be easier if we had `4.ep1, 4.sp2, 4.p3`, then we could get the required result using a regular expression such as `4.\w+1-4.\w+3`.
+An engineering problem may hide here if we want to refer to ranges. Let's say that in the fourth essay in a collection there is a sequence of "epigraph, speech, paragraph", and we want to refer to all of it. If we say `4.1-4.3`, referring is easy. If we have to cover `4.ep1, 4.sp1, 4.p1`, this may be problematic. But perhaps it would be easier if we had `4.ep1, 4.sp2, 4.p3`, then we could get the required result using a regular expression such as `4.\w+1-4.\w+3`. This *could* be acceptable in view of a text as an *ordered hierarchy of citable objects*.
 
 ## Elements found as children of divs in CroALa
 
