@@ -1,6 +1,6 @@
 # What do we want to refer to with CTS URNs?
 
-The CroALa texts contain various material; people have been doing much with Latin over a thousand years. Much of our texts have been semantically enriched during editing by adding tags from the [TEI XML repertoire](http://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html). Thanks to that (the editors thought), we can one day start performing fine-grained searches and analyses, limiting our explorations, for example, just to opening or closing phrases of letters, to quotes or epigraphs, to verse groups.
+The CroALa texts contain various material; people have been doing much with Latin over a thousand years. Many of our texts have been semantically enriched during editing by adding tags from the [TEI XML repertoire](http://www.tei-c.org/release/doc/tei-p5-doc/en/html/REF-ELEMENTS.html). Thanks to that (the editors thought), we can one day start performing fine-grained searches and analyses, limiting our explorations, for example, just to opening or closing phrases of letters, to quotes or epigraphs, to verse groups.
 
 It would be useful to preserve this existing knowledge and make it referrable by CTS URNs, according to its view of a text as a [collection of citable objects](https://chs.harvard.edu/CHS/article/display/4846): if text is made up of citable objects, in an edition everything should be citable. "Everything", in our collection, includes such parts of a text as title pages, titles of chapters, signatures of letters, marginal notes in manuscripts, *dramatis personae* in plays.
 
