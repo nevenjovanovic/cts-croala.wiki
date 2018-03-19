@@ -71,3 +71,7 @@ When corrections and updates on individual files are carried out, the sources ar
 # Add individual files to the CTS repository
 
 See [AddFiles.md](AddFiles.md).
+
+# What do we want to refer to?
+
+Some thoughts on CTS and its references in a large collection of texts: [CTSReferTo.md](CTSReferTo.md).
