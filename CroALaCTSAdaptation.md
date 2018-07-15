@@ -65,3 +65,13 @@ sp
 5. For everything else, use "element name + count of preceding siblings + 1" as `@n` value (and hope for the best)
 6. Construct CTS XPaths from `front` and `back`, from children of `body`
 7. See how many different XPaths there are. Be exhaustive
+
+# Deal with the easy cases
+
+1. Retrieve all documents without `front, back, lg` elements
+2. If there is a single `body/div` (without `div` children), remove `@n` from both elements, and from their empty siblings as well
+2. In these documents, for unique nodes below `body/div`, remove number from their `@n` value
+2. Add `@n` to all non-empty elements below `body/div`, but no further
+2. Update the CTS encoding scheme to reflect a single layer
+3. Add `@n` (structure: `nameSiblingnumber` to these `p` and `l` and all their siblings
+5. Add `@n` (structure: `Siblingnumber`) to all `div` ancestors of `p` and `l`
